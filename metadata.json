@@ -1,0 +1,14 @@
+{
+    "KPlugin": {
+        "Name": "Simple Icon",
+        "Id": "space.norb.simple-icon",
+        "Category": "Utilities",
+        "Icon": "preferences-desktop-icons",
+        "ServiceTypes": [
+            "Plasma/Applet"
+        ]
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API": "6.0",
+    "X-Plasma-MainScript": "ui/main.qml"
+}
