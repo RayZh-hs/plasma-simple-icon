@@ -2,11 +2,19 @@
     "KPlugin": {
         "Name": "Simple Icon",
         "Id": "space.norb.simple-icon",
+        "Description": "A simple icon and text label for the panel",
         "Category": "Utilities",
         "Icon": "preferences-desktop-icons",
+        "Authors": [
+            {
+                "Name": "RayZh-hs",
+                "Email": "rayzhangshanghai@hotmail.com"
+            }
+        ],
         "ServiceTypes": [
             "Plasma/Applet"
-        ]
+        ],
+        "Website": ""
     },
     "KPackageStructure": "Plasma/Applet",
     "X-Plasma-API": "6.0",

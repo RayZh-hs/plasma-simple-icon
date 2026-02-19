@@ -1,39 +1,46 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
-import org.kde.plasma.components as PlasmaComponents
+import org.kde.plasma.components 3.0 as PC3
 import org.kde.kirigami as Kirigami
 
-Item {
-    // Defines that this widget has no background/frame, so it won't highlight on hover
+PlasmoidItem {
+    id: root
+    
+    // Defines that this widget has no background/frame
     Plasmoid.backgroundHints: Plasmoid.NoBackground
-    Plasmoid.preferredRepresentation: fullRepresentation
 
-    RowLayout {
-        id: fullRepresentation
-        anchors.fill: parent
-        spacing: 4 
+    // Panel widgets use "compactRepresentation" by default
+    compactRepresentation: RowLayout {
+        spacing: Kirigami.Units.smallSpacing
         
-        // Flip layout if "Text Before Icon" is selected
+        // Handling the "Text Before Icon" logic
+        // We set layoutDirection based on the config. 
         layoutDirection: Plasmoid.configuration.textBeforeIcon ? Qt.RightToLeft : Qt.LeftToRight
 
-        // The Icon (Using Kirigami for Plasma 6 best practices)
         Kirigami.Icon {
-            source: Plasmoid.configuration.iconName
+            source: Plasmoid.configuration.iconName || "unknown"
             
-            Layout.preferredWidth: parent.height
-            Layout.preferredHeight: parent.height
+            // Standard logic to fill the panel height (vertical panel) or width (horizontal)
+            Layout.fillHeight: true
+            Layout.preferredWidth: height
+            
+            // Keeps the icon aspect ratio correct
             Layout.alignment: Qt.AlignVCenter
-            
-            // Ensures the icon scales smoothly within the panel
-            isMask: false 
         }
 
-        // The Text
-        PlasmaComponents.Label {
+        PC3.Label {
             text: Plasmoid.configuration.textLabel
             visible: text !== ""
             Layout.alignment: Qt.AlignVCenter
+            
+            // Prevents text from pushing the icon out of view if panel is small
+            Layout.maximumWidth: 200 
+            elide: Text.ElideRight
         }
     }
+    
+    // If the user drags this to the Desktop (not panel), it uses fullRepresentation.
+    // We can just reuse the compact view for simplicity.
+    fullRepresentation: compactRepresentation
 }
